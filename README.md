@@ -1,2 +1,2 @@
-# merveyyy
+# merveyyy.github.io
 Kişisel Blog
