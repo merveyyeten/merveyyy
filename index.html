@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kitaplar, düşünceler, kültür, sinema ve musiki üzerine kişisel notlar.">
+  <title>Biriken Notlar — Kişisel Blog</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --background: #f8f7f3;
+      --surface: #fffefa;
+      --text: #292923;
+      --muted: #858276;
+      --line: #e7e4db;
+      --accent: #7b6853;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--background);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(100% - 48px, 1050px);
+      margin: auto;
+    }
+
+    header {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .navigation {
+      min-height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 27px;
+      font-weight: 500;
+      letter-spacing: -1px;
+    }
+
+    nav {
+      display: flex;
+      gap: 27px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-size: 12px;
+      color: var(--muted);
+      transition: color .2s;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .intro {
+      padding: 105px 0 90px;
+      max-width: 750px;
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--accent);
+      margin-bottom: 22px;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+    }
+
+    h1 {
+      font-size: clamp(42px, 7vw, 72px);
+      line-height: 1.15;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+    }
+
+    .intro p {
+      max-width: 550px;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.9;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 17px;
+      margin-bottom: 35px;
+    }
+
+    .section-heading h2 {
+      font-size: 30px;
+    }
+
+    .section-heading span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .posts {
+      padding: 20px 0 100px;
+    }
+
+    .post-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .post {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 30px;
+      min-height: 205px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform .2s, border-color .2s;
+    }
+
+    .post:hover {
+      transform: translateY(-3px);
+      border-color: #c9bda9;
+    }
+
+    .post-category {
+      color: var(--accent);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .post h3 {
+      font-size: 25px;
+      line-height: 1.4;
+      margin: 18px 0;
+    }
+
+    .post-date {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .categories {
+      padding: 65px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .category-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .category {
+      padding: 11px 19px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .category:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .about {
+      padding: 100px 0;
+      max-width: 650px;
+    }
+
+    .about h2 {
+      font-size: 34px;
+      margin-bottom: 20px;
+    }
+
+    .about p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 2;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 30px 0;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    @media (max-width: 650px) {
+      .container {
+        width: min(100% - 36px, 1050px);
+      }
+
+      .navigation {
+        padding: 20px 0;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      nav {
+        gap: 15px;
+      }
+
+      .intro {
+        padding: 75px 0 65px;
+      }
+
+      .post-list {
+        grid-template-columns: 1fr;
+      }
+
+      .post {
+        min-height: 180px;
+      }
+
+      .about {
+        padding: 70px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container navigation">
+      <a href="#" class="logo">Biriken Notlar.</a>
+
+      <nav>
+        <a href="#yazilar">Yazılar</a>
+        <a href="#konular">Konular</a>
+        <a href="#hakkimda">Hakkımda</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="container intro">
+      <div class="eyebrow">Kişisel bir yazı alanı</div>
+
+      <h1>Düşünmek,<br>okumak ve kaydetmek.</h1>
+
+      <p>
+        Kitaplar, düşünceler, kültür, sinema ve musiki üzerine
+        notlar. Okuduklarımdan, düşündüklerimden ve zamanla
+        biriktirdiklerimden geriye kalanlar.
+      </p>
+    </section>
+
+    <section class="container posts" id="yazilar">
+      <div class="section-heading">
+        <h2>Son yazılar</h2>
+        <span>Yazı arşivi</span>
+      </div>
+
+      <div class="post-list">
+
+        <a href="#" class="post">
+          <div>
+            <div class="post-category">Kitaplar</div>
+            <h3>Bir kitabın ardından</h3>
+          </div>
+          <div class="post-date">Okuma notları · Tarih eklenecek</div>
+        </a>
+
+        <a href="#" class="post">
+          <div>
+            <div class="post-category">Sinema</div>
+            <h3>Filmlerin anlattıkları ve sakladıkları</h3>
+          </div>
+          <div class="post-date">Film notları · Tarih eklenecek</div>
+        </a>
+
+        <a href="#" class="post">
+          <div>
+            <div class="post-category">Düşünce</div>
+            <h3>Bir mesele üzerine düşünceler</h3>
+          </div>
+          <div class="post-date">Deneme · Tarih eklenecek</div>
+        </a>
+
+        <a href="#" class="post">
+          <div>
+            <div class="post-category">Musiki</div>
+            <h3>Makamların dünyasına giriş</h3>
+          </div>
+          <div class="post-date">Musiki notları · Tarih eklenecek</div>
+        </a>
+
+      </div>
+    </section>
+
+    <section class="categories" id="konular">
+      <div class="container">
+        <div class="eyebrow">İlgi alanları</div>
+        <h2 style="font-family:'Playfair Display',serif;font-weight:400;font-size:32px;">
+          Konular
+        </h2>
+
+        <div class="category-list">
+          <a href="#yazilar" class="category">Denemeler</a>
+          <a href="#yazilar" class="category">Kitaplar</a>
+          <a href="#yazilar" class="category">Sinema</a>
+          <a href="#yazilar" class="category">Musiki</a>
+          <a href="#yazilar" class="category">Kültür</a>
+          <a href="#yazilar" class="category">Notlar</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container about" id="hakkimda">
+      <div class="eyebrow">Bu sayfa hakkında</div>
+      <h2>Biraz kendimden.</h2>
+
+      <p>
+        Burası okumak, düşünmek ve yazmak için açılmış
+        kişisel bir alan. Farklı konularda tuttuğum notları,
+        değerlendirmeleri ve denemeleri burada bir araya getiriyorum.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <span>© 2026 Biriken Notlar</span>
+      <span>Okumaya, düşünmeye ve yazmaya devam.</span>
+    </div>
+  </footer>
+
+</body>
+</html>
